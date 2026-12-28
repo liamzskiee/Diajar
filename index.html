@@ -82,6 +82,38 @@ body.locked :is(nav,main,footer,#fab,#cs){display:none}
   outline: none;
   border-color: #20bfff;
   box-shadow: 0 0 0 3px #258bff38, 0 0 16px #20bfff88;}
+.ans-right::after{content:'✓';float:right;font-weight:700}
+.ans-wrong::after{content:'✗';float:right;font-weight:700}
+/* desain ulang: tenang, tanpa glow */
+:root[data-theme=light]{--bg:#FAF9F6;--card:#fff;--ink:#0F172A;--mute:#475569;--line:#E2E8F0;--ac:#1E3A8A;--soft:#EFF6FF;--grid:rgba(100,116,139,.05)}
+:root[data-theme=dark]{--bg:#0F1115;--card:#181A20;--ink:#F3F4F6;--mute:#9CA3AF;--line:rgba(255,255,255,.08);--ac:#6366F1;--soft:#23262F;--grid:rgba(255,255,255,.03)}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+.logo{background:none;color:var(--ink)}
+#navclock{color:var(--ink);text-shadow:none}
+button,.btn{background:var(--ac);color:#fff;border:1px solid var(--ac);box-shadow:none}
+button.card,.card,.box,details,input,textarea,select,#user,#pass{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+button.card{color:var(--ink)}
+button.card:focus,button.card:focus-visible{box-shadow:none}
+button.card.on,button.card.on:focus{border:1.5px solid var(--ac);background:var(--soft);box-shadow:none}
+:root[data-theme=dark] button.card.on{border-color:rgba(255,255,255,.22)}
+.opt,#theme,#out,#close,#cats button.off,.duo .btn{background:var(--card);color:var(--ink);border:1px solid rgba(128,128,128,.3);opacity:1}
+.opt.off{color:var(--mute)}
+#cats button{background:var(--soft);color:var(--ac);border:1.5px solid var(--ac)}
+#cats button.off{color:var(--mute);border-width:1px}
+:root[data-theme=dark] #cats button:not(.off){background:#F8FAFC;color:#0F1115;border-color:#F8FAFC}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.duo .btn{margin:0}
+#fab{box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#login .box{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04)}#login .box:before{display:none}#login h2{text-shadow:none}
+input:focus,textarea:focus,select:focus,#user:focus,#bug:focus,#bug:focus-visible{outline:none;border-color:var(--ac);box-shadow:0 0 0 2px rgba(99,102,241,.25)}
+.ans-right,.ans-wrong{box-shadow:none!important}
+#fab{width:56px;height:56px;border-radius:50%;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;z-index:12;cursor:grab}
+:root[data-theme=dark] #fab{background:var(--card);color:var(--ink);border:1px solid rgba(128,128,128,.3)}
+.auth-field input{background:var(--card);border:1px solid var(--line)}
+.auth-field input:focus{border-color:var(--ac);box-shadow:none}
+:root[data-theme=dark] #login input:focus{border-color:rgba(255,255,255,.3);box-shadow:none}
+:root[data-theme=dark] #go{background:#2A2E37;color:var(--ink);border:1px solid rgba(128,128,128,.35)}
+:root[data-theme=dark] #swap{background:transparent;color:var(--ink);border:1px solid rgba(128,128,128,.3)}
+:root[data-theme=dark] .eye{color:var(--mute)!important}
 </style>
 </head>
 <body class="locked">
@@ -97,9 +129,9 @@ body.locked :is(nav,main,footer,#fab,#cs){display:none}
 <footer>© 2026 BeSmart. Created by Liamz. All rights reserved.</footer>
 <div id="cs" class="box" hidden><b>Bantuan dan lapor bug</b><textarea id="bug" rows="3" placeholder="Apa yang error?"></textarea>
 <button class="btn" id="send">Kirim ke WhatsApp</button>
-<a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/liam.student1?avpt=MWpjdWZ5b3J3cjhubg==">Instagram</a>
-<a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@liamstudent.1">TikTok</a></div>
-<button id="fab">Bantuan / Bug</button>
+<div class="duo"><a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/liam.student1?avpt=MWpjdWZ5b3J3cjhubg==">Instagram</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@liamstudent.1">TikTok</a></div></div>
+<button id="fab" aria-label="Lapor bug dan bantuan">Bug</button>
 <div id="ov" hidden><div class="top"><button id="close">✕ Tutup</button><b id="clock"></b></div><div id="quiz" class="box"></div></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -139,28 +171,18 @@ const sfxWrong=()=>{tone(230,0.14,'sawtooth',0,0.1);tone(165,0.22,'sawtooth',0.1
 
 /* materi: [kategori, judul, poin|poin] — tambah sendiri di sini */
 const M=[
-['Diri','Cara mencari minat','Coba banyak hal kecil selama 2 minggu per bidang|Catat kegiatan yang bikin lupa waktu|Tanya teman: kamu biasanya jago di apa?|Pilih satu, buat proyek mini, lalu evaluasi'],
-['Diri','Cara mengembangkan skill dan bakat','Tentukan target yang bisa diukur|Latihan 30–60 menit secara rutin|Minta masukan dan perbaiki satu kelemahan tiap minggu|Kumpulkan hasil karya jadi portofolio'],
-['Karier','Cara mendapatkan pekerjaan','Buat CV 1 halaman yang sesuai lowongan|Siapkan portofolio atau sertifikat|Lamar lewat situs resmi perusahaan dan portal terpercaya|Jangan pernah bayar untuk diterima kerja'],
-['Karier','Bekerja di perusahaan','Pahami tugas dan target sejak minggu pertama|Datang tepat waktu dan komunikasikan kendala|Kuasai spreadsheet, email, dan presentasi'],
-['Karier','Bekerja di tambang','Pilih jalur: operator, mekanik, K3, geologi, atau teknik tambang|Siapkan medical check-up dan sertifikat K3 sesuai posisi|Operator unit umumnya butuh SIM dan izin unit di site (SIMPER)|Cek program magang atau management trainee resmi'],
-['Karier','Bekerja di offshore','Latar teknik, mesin, listrik, atau pelayaran sangat membantu|Umumnya wajib BOSIET/HUET (keselamatan laut)|Harus lolos medical fit-to-work|Mulai dari posisi entry level seperti helper atau roustabout'],
-['Kuliah','Masuk ITB, UGM, atau UI','Jalur umum: SNBP (prestasi), SNBT (tes UTBK), dan mandiri|Mandiri: SM-ITB, UM-CBT UGM, SIMAK UI|Cek daya tampung dan syarat prodi di web resmi kampus dan SNPMB|Cari info KIP Kuliah kalau butuh bantuan biaya'],
-['Sains','Astronomi','Mulai dari fase Bulan, planet, dan rasi bintang|Pakai aplikasi peta langit seperti Stellarium|Pelajari gravitasi, cahaya, dan hukum Kepler'],
-['Sains','Fisika','Urutan: besaran, gerak, gaya, energi, listrik, gelombang|Pahami satuan sebelum menghafal rumus|Gambar situasi soal dulu'],
-['Sains','Kimia','Mulai dari atom dan tabel periodik|Lanjut ke ikatan, mol, asam-basa, reaksi|Latih menyetarakan persamaan reaksi'],
-['Sains','IPA dan biologi','Pelajari sel, sistem tubuh, ekosistem, genetika|Buat peta konsep|Jelaskan ulang dengan bahasamu sendiri'],
-['Sains','Matematika tingkat lanjut','Kuatkan aljabar dan trigonometri|Lanjut limit, turunan, integral|Lalu aljabar linear, peluang, statistika'],
-['Bahasa','Bahasa Inggris','Hafal 10 kata baru per hari dalam kalimat|Tonton dengan subtitle Inggris|Latihan bicara 10 menit sambil rekam suara|Pelajari tenses dasar dulu'],
-['Diri','Peta minat 30 hari','Minggu 1: daftar 10 aktivitas yang bikin penasaran|Minggu 2–3: coba 3 teratas, masing-masing 3 sesi|Nilai tiap sesi: senang, mampu, manfaat (1–5)|Minggu 4: pilih skor tertinggi dan buat satu karya|Pakai tipe minat RIASEC sebagai bahan refleksi'],
-['Diri','Latihan terarah (deliberate practice)','Pecah skill jadi sub-skill kecil|Latih bagian terlemah, bukan yang sudah lancar|Pasang target terukur dan batas waktu|Minta umpan balik dari yang lebih ahli|Ulangi dengan jeda (spaced repetition)|Evaluasi tiap minggu: lanjut, ubah, atau stop'],
-['Diri','Waktu dan disiplin','Tulis 3 prioritas tiap pagi|Fokus per blok 25–50 menit|Pisahkan yang penting dan yang mendesak (matriks Eisenhower)|Jaga tidur; begadang melemahkan daya ingat'],
-['Karier','CV ramah ATS dan wawancara','Format satu kolom dengan kata kunci sesuai lowongan|Tulis pencapaian dengan angka|Jawab pakai STAR: situasi, tugas, aksi, hasil|Riset perusahaan dan siapkan 2 pertanyaan|Kirim ucapan terima kasih setelah wawancara'],
-['Karier','Roadmap karier tambang','Jurusan relevan: alat berat, tambang, geologi, listrik, K3|Cari magang atau apprentice resmi|Siapkan MCU, SIM, dan pelatihan K3 dasar|Jenjang: operator/teknisi, foreman, supervisor (POP lalu POM)|Siap dengan roster dan kerja shift'],
-['Karier','Roadmap karier offshore','Pilih jalur: drilling, maintenance, marine, catering, HSE|Ambil BOSIET/HUET di lembaga terakreditasi sesuai syarat lowongan|Jalur pelaut perlu BST dan buku pelaut|Kuasai bahasa Inggris teknis|Waspadai calo yang minta bayaran penempatan'],
-['Kuliah','Memilih jurusan','Cocokkan minat, nilai, dan prospek|Baca daftar mata kuliah, bukan cuma nama prodi|Bandingkan daya tampung dan peminat|Tanya mahasiswa atau alumni|Siapkan pilihan cadangan'],
-['Kuliah','Strategi SNBP, SNBT, mandiri','SNBP: jaga rapor dan prestasi sejak kelas 10|SNBT: tryout rutin dan bedah subtes terlemah|Mandiri: cek syarat, biaya, jadwal tiap kampus|Jangan bergantung pada satu jalur|Jadwal berubah tiap tahun, cek laman resmi SNPMB'],
-['Kuliah','Biaya, beasiswa, dan adaptasi','Pelajari UKT dan iuran pengembangan|Daftar KIP Kuliah atau beasiswa sejak awal|Semester 1: atur jadwal, ikut satu organisasi|Jaga IPK karena banyak beasiswa mensyaratkannya']];
+['Diri','Bingung minatmu apa?','Tulis 5 hal yang bikin kamu penasaran|Coba satu-satu, 30 menit aja|Mana yang bikin kamu lupa pegang HP? Itu petunjuk|Belum ketemu? Santai, coba lagi'],
+['Diri','Cara asah skill','Pilih satu skill dulu, jangan semua|Latihan 30 menit tiap hari|Cari bagian yang masih jelek, ulangi itu|Simpan hasilnya buat portofolio'],
+['Diri','Males dan gampang kedistraksi','Taruh HP di ruangan lain|Mulai 10 menit aja|Belajar 25 menit, istirahat 5 menit|Tidur cukup, begadang bikin lemot'],
+['Diri','Overthinking soal masa depan','Wajar banget belum tahu mau jadi apa|Fokus ke satu langkah minggu ini|Gak usah banding-bandingin sama orang lain|Cerita ke orang yang kamu percaya'],
+['Karier','Cara dapet kerja pertama','Bikin CV 1 halaman, isinya jujur|Tunjukin contoh karyamu|Lamar lewat situs resmi|Disuruh bayar biar diterima? Itu penipuan'],
+['Karier','Biar lancar interview','Cari tahu dulu soal perusahaannya|Latihan kenalin diri 1 menit|Cerita urut: masalahnya, yang kamu lakuin, hasilnya|Datang lebih awal'],
+['Karier','Baru masuk kerja','Catat semua tugasmu|Gak paham? Tanya aja|Kabarin kalau bakal telat|Belajar Excel dan nulis email sopan'],
+['Karier','Mau kerja di tambang','Jurusan yang nyambung: alat berat, listrik, geologi, K3|Cari magang resmi|Siapin cek kesehatan dan SIM|Harus siap kerja shift dan jauh dari rumah'],
+['Karier','Mau kerja offshore','Offshore itu kerja di tengah laut, misalnya di anjungan minyak|Biasanya perlu pelatihan keselamatan (BOSIET)|Harus lolos cek kesehatan|Bahasa Inggris penting banget'],
+['Kuliah','Cara masuk ITB, UGM, UI','SNBP: pakai nilai rapor dan prestasi|SNBT: ikut tes UTBK|Mandiri: seleksi dari kampusnya|Cek syarat di web resmi karena bisa berubah'],
+['Kuliah','Bingung pilih jurusan','Pilih yang kamu suka dan sanggup jalanin|Lihat mata kuliahnya, jangan cuma namanya|Tanya kakak tingkat|Siapin pilihan cadangan'],
+['Kuliah','Biaya kuliah dan beasiswa','UKT itu uang kuliah tiap semester|Cek KIP Kuliah|Cari beasiswa dari awal|Jaga IPK biar peluangmu makin besar']];
 let cat='Semua';
 function materi(){const q=$('#cari').value.toLowerCase();
 $('#list').innerHTML=M.filter(m=>['Diri','Karier','Kuliah'].includes(m[0])&&(cat==='Semua'||m[0]===cat)&&m.join(' ').toLowerCase().includes(q)).map(m=>`<article class="card"><b>${m[1]}</b><ul>${m[2].split('|').map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('')||'<p>Topik belum ada.</p>';
@@ -303,42 +325,18 @@ const iqPerturb=(v,field,delta)=>{
  return d;
 };
 const visualIQ=()=>{
- const base=makeIQValue(),dr=iqDelta(),dc=iqDelta();
- const matrix=[];
- for(let rr=0;rr<3;rr++)for(let cc=0;cc<3;cc++){
-  if(rr===2&&cc===2)continue;
-  let v={...base};
-  for(let j=0;j<rr;j++)v=iqAdvance(v,dr,{shape:0,count:0,rot:0,fill:0,color:0});
-  for(let j=0;j<cc;j++)v=iqAdvance(v,{shape:0,count:0,rot:0,fill:0,color:0},dc);
-  matrix.push(v);
- }
- let answer={...base};
- for(let j=0;j<2;j++)answer=iqAdvance(answer,dr,{shape:0,count:0,rot:0,fill:0,color:0});
- for(let j=0;j<2;j++)answer=iqAdvance(answer,{shape:0,count:0,rot:0,fill:0,color:0},dc);
- const fields=['shape','count','rot','fill','color'];
- const same=(a,b)=>fields.every(k=>a[k]===b[k]);
- const distractors=[];
- for(let i=0;i<3;i++){
-  let d={...answer};
-  const f1=fields[(i*2+r(0,4))%5];
-  d=iqPerturb(d,f1,r(1,f1==='shape'?5:f1==='count'?3:f1==='rot'?7:f1==='fill'?2:4));
-  if(same(d,answer)||distractors.some(x=>same(x,d)))d=iqPerturb(d,'rot',r(1,7));
-  distractors.push(d);
- }
- while(distractors.length<3){
-  let d=iqPerturb({...answer},fields[distractors.length],1);
-  if(same(d,answer)||distractors.some(x=>same(x,d)))d=iqPerturb(d,'color',1);
-  distractors.push(d);
- }
- const choices=mix([answer,...distractors]).map((v,i)=>({v,label:String.fromCharCode(65+i),correct:same(v,answer)}));
- return {visual:true,prompt:'Matriks 3 × 3 (Hardcore) — analisis aturan baris & kolom untuk bentuk, jumlah, rotasi, isian, dan warna secara bersamaan.',matrix,choices,answer:choices.findIndex(c=>c.correct)};
-};
+const sh=mix([0,1,2,5]).slice(0,3),col=mix([0,1,2,3,4]).slice(0,3),cnt=mix([1,2,3]),fill=r(0,1);
+const cell=(y,x)=>({shape:sh[(y+x)%3],count:cnt[x],color:col[y],rot:0,fill});
+const matrix=[];for(let y=0;y<3;y++)for(let x=0;x<3;x++)if(y<2||x<2)matrix.push(cell(y,x));
+const a=cell(2,2);
+const choices=mix([a,{...a,shape:sh[2]},{...a,count:cnt[0]},{...a,color:col[0]}]).map((v,i)=>({v,label:'ABCD'[i],correct:v===a}));
+return{visual:true,prompt:'Gambar mana yang cocok untuk kotak tanda tanya? Lihat bentuk, jumlah, dan warnanya.',matrix,choices,answer:choices.findIndex(c=>c.correct)}};
 
 // 15 Soal Teks Logika & Penalaran Tingkat Ekstrem
 const HARD_IQ_TEXT=[
  'Deret angka: 2, 12, 36, 80, 150, ... (pola n³ + n²). Angka berikutnya?|252|242|264|236',
  'Jika 3 = 18, 4 = 32, 5 = 50, 6 = 72, maka 9 = ...|162|144|180|126',
- 'Sandi geser bertingkat (+1, +2, +3, +4, ...): jika LOGIK ditulis MQI MP (tanpa spasi: MQIMP), maka CERDAS ditulis...|DGUGFX|DFUGFX|DGVGFX|DFTFEX',
+'Sandi geser bertingkat (+1, +2, +3, ...): jika LOGIK ditulis MQJMP, maka CERDAS ditulis...|DGUHFY|DFUGFX|DGVGFY|DFTHEX',
  'Deret bilangan: 3, 7, 16, 35, 74, ... (pola ×2 + 1, ×2 + 2, dst). Angka berikutnya?|153|148|151|157',
  'Di sebuah ruangan ada 5 orang: A, B, C, D, E. Setiap orang berjabat tangan tepat satu kali dengan setiap orang lainnya. Berapa total jabat tangan yang terjadi?|10|12|15|20',
  'Jarum jam menunjukkan pukul 02.30. Berapa sudut terkecil yang dibentuk oleh jarum jam dan jarum menit?|105°|90°|115°|120°',
@@ -348,7 +346,7 @@ const HARD_IQ_TEXT=[
  'Sebuah kubus dicat merah di seluruh 6 sisinya, lalu dipotong menjadi 64 kubus kecil yang sama besar. Berapa banyak kubus kecil yang HANYA memiliki 2 sisi bercat merah?|24|16|12|8',
  'Jika 5 mesin membutuhkan 5 menit untuk membuat 5 komponen, berapa menit yang dibutuhkan oleh 100 mesin untuk membuat 100 komponen?|5 menit|100 menit|20 menit|1 menit',
  'Deret: 1, 4, 2, 8, 6, 24, 22, ... Angka berikutnya?|88|44|96|66',
- 'Dalam sebuah lomba lari, kamu menyalip orang di posisi ke-2, lalu orang di posisi ke-1 menyalipmu kembali. Sekarang kamu berada di posisi berapa?|Ke-2|Ke-1|Ke-3|Ke-4',
+'Dalam lomba lari, kamu menyalip orang di posisi ke-2. Posisimu sekarang?|Ke-2|Ke-1|Ke-3|Ke-4',
  'A lebih tua dari B, C lebih muda dari D, B lebih tua dari D. Urutan dari yang paling muda adalah...|C, D, B, A|D, C, B, A|C, B, D, A|B, D, C, A',
  'Jika HARI ini adalah Rabu, 100 hari lagi jatuh pada hari...|Jumat|Kamis|Sabtu|Minggu'
 ].map(s=>s.split('|'));
@@ -368,7 +366,7 @@ const EQ=()=>mix([
 const tka=n=>mix([...BANK[n][0].map(x=>x.split('|')),...BANK[n][1].map(f=>f())]).slice(0,10);
 const TES={
 'UTBK-SNBT':['160 soal, 195 menit, 7 subtes',[['Penalaran Umum',30,PU],['Pengetahuan dan Pemahaman Umum',15,PPU],['Pemahaman Bacaan dan Menulis',25,PBM],['Pengetahuan Kuantitatif',20,PK],['Literasi Bahasa Indonesia',42.5,LBI],['Literasi Bahasa Inggris',20,LBE],['Penalaran Matematika',42.5,PM]]],
-'IQ':['30 soal campuran acak (15 matriks visual 3×3 ekstrem + 15 logika tingkat lanjut)',[['IQ',45,IQ]]],
+'IQ':['30 soal gambar dan logika, 25 menit',[['IQ',25,IQ]]],
 'EQ':['Refleksi diri, empati, pemanfaatan, dan pengelolaan emosi ',[['EQ',0,EQ]]],
 'TKA SMP':['Per mata uji'],
 'TKA SMA':['5 mata uji']};
@@ -439,7 +437,7 @@ const MENU=[['panduan','Panduan','Diri, karier, kuliah'],['pelajaran','Pelajaran
 function buka(id,sound=false){
  MENU.forEach(([k],i)=>{$('#'+k).hidden=k!==id;$('#menu').children[i].classList.toggle('on',k===id)});
  if(sound)sfxTab();}
-$('#menu').replaceChildren(...MENU.map(([k,t,d])=>card(t,d,()=>buka(k,true))));buka('panduan',false);
+$('#menu').replaceChildren(...MENU.map(([k,t,d])=>card(t,d,()=>buka(k))));buka('panduan',false);
 $('#tests').replaceChildren(...Object.entries(TES).map(([n,[d,sec]])=>card(n,d,()=>sec?start(n,sec):tkaMenu(n))));
 
 /* pelajaran */
@@ -504,10 +502,69 @@ const panel=()=>{O.hidden=false;O.scrollTop=0;document.body.style.overflow='hidd
 const lesson=t=>{clearInterval(T);live=0;panel();Z.replaceChildren(el('h2',t))};
 let armed;$('#close').onclick=e=>{const b=e.target;if(live&&!armed){armed=1;b.textContent='Tap lagi untuk keluar';setTimeout(()=>{armed=0;b.textContent='✕ Tutup'},3000);return}armed=live=0;b.textContent='✕ Tutup';clearInterval(T);O.hidden=true;document.body.style.overflow=''};
 const points=t=>{const u=el('ul');t.split('|').forEach(x=>u.append(el('li',x)));return u};
-const latihan=(nama,label,f)=>el('button',label,'btn',()=>start(nama,[[nama,25,f]]));
+const TIER=[['Mudah',10,10],['Sedang',20,15],['Sulit',30,25]];
+const levels=(nama,make)=>{const d=el('div');TIER.forEach(([t,n,m],i)=>d.append(el('button',`${t}: ${n} soal, ${m} menit`,'btn',()=>start(`${nama} ${t}`,[[`${nama} ${t}`,m,()=>make(i).slice(0,n)]]))));return d};
+const HARD={
+Matematika:[
+()=>{const a=r(2,6),b=r(3,9),x=r(3,9);return num(`f(x) = ${a}x² − ${b}x. Berapa f′(${x}) + f(2)?`,2*a*x-b+4*a-2*b)},
+()=>{const p=r(2,9),q=r(10,15);return num(`α dan β akar x² − ${p+q}x + ${p*q} = 0. Nilai α² + β²?`,p*p+q*q)},
+()=>{const a=r(3,9),d=r(2,7),n=r(12,30);return num(`Deret aritmetika: U3 = ${a+2*d}, U8 = ${a+7*d}. Jumlah ${n} suku pertama?`,n*(2*a+(n-1)*d)/2)},
+()=>{const n=r(8,14),k=r(3,4);let c=1;for(let i=1;i<=k;i++)c=c*(n-i+1)/i;return num(`Dari ${n} siswa dipilih tim ${k} orang. Banyak cara?`,c)},
+()=>{const a=r(3,9),b=r(3,9);return num(`2^x = ${2**a} dan 3^y = ${3**b}. Nilai xy + x + y?`,a*b+a+b)}],
+Fisika:[
+()=>{const t=r(2,12);return num(`Bola dilempar tegak ke atas dan kembali setelah ${2*t} s (g = 10). Tinggi maksimum (m)?`,5*t*t)},
+()=>{const a=r(1,6),b=r(1,6),v=r(2,8);return num(`Benda ${a} kg berkecepatan ${v*(a+b)} m/s menumbuk benda diam ${b} kg lalu menempel. Kecepatan akhir (m/s)?`,v*a)},
+()=>{const i=r(1,6),k=r(3,40);return num(`Benda jatuh dari ${5*i*i+k} m (g = 10). Kecepatan saat ${k} m di atas tanah (m/s)?`,10*i)},
+()=>{const k=r(2,9),x=r(2,9),i=2*r(1,6);return num(`Dua resistor ${2*k} Ω paralel, diseri ${x} Ω, diberi ${i*(k+x)} V. Arus di satu resistor paralel (A)?`,i/2)},
+()=>{const a=r(1,5),b=r(1,5),t=r(40,55),d=r(3,7);return num(`${a} kg air ${t+b*d}°C dicampur ${b} kg air ${t-a*d}°C tanpa kalor hilang. Suhu akhir (°C)?`,t)}],
+Kimia:[
+()=>{const n=r(2,15);return num(`CH₄ + 2O₂ → CO₂ + 2H₂O. Massa air (g) dari ${16*n} g CH₄? (Mr CH₄ 16, H₂O 18)`,36*n)},
+()=>{const a=r(2,15),b=r(1,9);return num(`2H₂ + O₂ → 2H₂O. Ada ${a} mol H₂ dan ${b} mol O₂. Massa air maksimum (g)?`,18*Math.min(a,2*b))},
+()=>{const k=r(2,6),j=r(1,4),v=r(2,12)*10;return num(`${v} mL larutan ${k*j} M mau dijadikan ${j} M. Air yang ditambahkan (mL)?`,v*(k-1))},
+()=>{const n=r(1,9);return num(`N₂ + 3H₂ → 2NH₃. Massa NH₃ (g) dari ${3*n} mol H₂ dengan N₂ berlebih? (Mr 17)`,34*n)},
+()=>{const n=r(2,5);return num(`pH larutan Ba(OH)₂ dengan konsentrasi 5 × 10^−${n+1} M?`,14-n)}],
+Biologi:[
+()=>{const bp=r(2,15)*100,p=pick([10,15,20,25,30,35]);return num(`DNA ${bp} pasang basa mengandung ${p}% adenin. Jumlah basa guanin?`,2*bp*(50-p)/100)},
+()=>{const a=r(10,90),g=r(10,90);return num(`DNA punya ${a} pasang A–T dan ${g} pasang G–C. Jumlah ikatan hidrogen?`,2*a+3*g)},
+()=>{const n=r(3,30);return num(`AaBb × AaBb menghasilkan ${16*n} keturunan. Perkiraan jumlah bergenotipe AaBb?`,4*n)},
+()=>{const q=pick([10,20,30,40]);return num(`Populasi Hardy-Weinberg: ${q*q/100}% homozigot resesif. Persentase heterozigot?`,2*q*(100-q)/100)},
+()=>{const n=r(3,8),x=r(2,9);return num(`${x} sel membelah mitosis ${n} kali. Jumlah sel akhir?`,x*2**n)}],
+Astronomi:[
+()=>{const k=r(2,9);return num(`Planet berjarak ${k*k} SA dari Matahari. Periode revolusinya (tahun Bumi)?`,k**3)},
+()=>{const n=r(2,5),m=r(2,12);return num(`Berat di permukaan planet ${10*m*n*n} N. Beratnya pada ketinggian ${n-1} kali jari-jari planet (N)?`,10*m)},
+()=>{const d=pick([2,4,5,10,20,25,50,100]);return num(`Paralaks sebuah bintang ${1/d} detik busur. Jaraknya (parsek)?`,d)},
+()=>{const k=r(2,15);return num(`Dua bintang sama terang aslinya. B ${k} kali lebih jauh dari A. A tampak berapa kali lebih terang?`,k*k)},
+()=>{const a=r(1,30);return num(`Cahaya butuh 500 s untuk 1 SA. Waktu tempuh ke jarak ${2*a} SA (s)?`,1000*a)}]};
+HARD.IPA=[...HARD.Fisika,...HARD.Kimia,...HARD.Biologi];
+SUB.IPA=['IPA menggabungkan fisika, kimia, dan biologi|Metode ilmiah: amati, buat dugaan, uji, simpulkan|Fisika: gerak, gaya, energi, listrik, gelombang|Kimia: zat, campuran, reaksi, asam-basa|Biologi: sel, sistem tubuh, genetika, ekosistem',()=>mix(['Fisika','Kimia','Biologi'].flatMap(k=>SUB[k][1]().slice(0,10)))];
+const hardQ=(n,k)=>uniq(k,()=>pick(HARD[n])());
+Object.assign(LANG,{
+Mandarin:[
+['HSK 2.0 level 1','Pinyin dan 4 nada|Kalimat A 是 B','nǐ hǎo (你好)|halo,xièxie (谢谢)|terima kasih,shuǐ (水)|air,rén (人)|orang,chī (吃)|makan,jiā (家)|rumah'],
+['HSK 2.0 level 2','Partikel 了 dan 吗|Angka, waktu, belanja','yīnwèi (因为)|karena,kāishǐ (开始)|mulai,piányi (便宜)|murah,máng (忙)|sibuk,bāngzhù (帮助)|membantu,zhǔnbèi (准备)|menyiapkan'],
+['HSK 2.0 level 3','Struktur 把|Cerita kegiatan harian','huánjìng (环境)|lingkungan,juédìng (决定)|memutuskan,jīhuì (机会)|kesempatan,róngyì (容易)|mudah,jiějué (解决)|memecahkan,xíguàn (习惯)|kebiasaan'],
+['HSK 2.0 level 4','Diskusi topik umum|Pola 虽然…但是','jīngyàn (经验)|pengalaman,jīngjì (经济)|ekonomi,yālì (压力)|tekanan,zérèn (责任)|tanggung jawab,jìhuà (计划)|rencana,liúxíng (流行)|populer'],
+['HSK 2.0 level 5','Baca berita ringan|Idiom dasar (成语)','bǎoguì (宝贵)|berharga,chǎnshēng (产生)|menimbulkan,dǎozhì (导致)|menyebabkan,guānniàn (观念)|pandangan,kèguān (客观)|objektif,tuīguǎng (推广)|menyebarluaskan'],
+['HSK 2.0 level 6','Teks panjang dan formal|Meringkas dan berpendapat','zhēnzhuó (斟酌)|menimbang matang,qiányí mòhuà (潜移默化)|memengaruhi tanpa terasa,yǐncáng (隐藏)|menyembunyikan,bìduān (弊端)|kelemahan sistem,xiéshāng (协商)|berunding,kěxíng (可行)|layak dilakukan']],
+Spanyol:[
+['A1','Perkenalan: Me llamo ...|Kata kerja ser dan estar','hola|halo,gracias|terima kasih,agua|air,casa|rumah,comer|makan,escuela|sekolah'],
+['A2','Pretérito indefinido|Kata kerja refleksif untuk rutinitas','ayer|kemarin,viajar|bepergian,barato|murah,ocupado|sibuk,ayudar|membantu,trabajo|pekerjaan'],
+['B1','Imperfecto vs indefinido|Subjuntivo dasar','aunque|meskipun,lograr|mencapai,entorno|lingkungan sekitar,mejorar|meningkatkan,desarrollo|perkembangan,apoyar|mendukung'],
+['B2','Kalimat si dengan subjuntivo|Konektor argumen','sin embargo|namun,afrontar|menghadapi,rentable|menguntungkan,imprescindible|sangat diperlukan,a pesar de|terlepas dari,plantear|mengajukan'],
+['C1','Register formal dan idiom|Nominalisasi akademik','matiz|nuansa,desglosar|merinci,acaparar|memonopoli,vigente|masih berlaku,soslayar|mengelak dari isu,idóneo|paling cocok'],
+['C2 mahir','Ironi dan retorika|Sastra dan esai asli','efímero|sesaat,inefable|tak terlukiskan,ubicuo|ada di mana-mana,perspicaz|tajam pengamatan,soliviantar|memancing amarah,acérrimo|sangat gigih']],
+Prancis:[
+['A1','Kata kerja être dan avoir|Artikel le, la, les','bonjour|halo,merci|terima kasih,eau|air,maison|rumah,manger|makan,école|sekolah'],
+['A2','Passé composé|Futur proche: aller + infinitif','hier|kemarin,voyager|bepergian,bon marché|murah,occupé|sibuk,aider|membantu,travail|pekerjaan'],
+['B1','Imparfait vs passé composé|Subjonctif: il faut que','bien que|meskipun,réussir|berhasil,environnement|lingkungan,améliorer|meningkatkan,développement|perkembangan,soutenir|mendukung'],
+['B2','Conditionnel dan kalimat si|Konektor: cependant, pourtant','cependant|namun,affronter|menghadapi,rentable|menguntungkan,indispensable|sangat diperlukan,malgré|terlepas dari,soulever|mengangkat isu'],
+['C1','Gaya formal dan idiom|Sintesis beberapa teks','nuance|perbedaan halus,pérenne|bertahan lama,étayer|memperkuat argumen,en vigueur|masih berlaku,éluder|mengelak,idoine|paling pas'],
+['C2 mahir','Retorika dan ironi|Analisis sastra asli','éphémère|sesaat,ineffable|tak terlukiskan,omniprésent|ada di mana-mana,perspicace|tajam pengamatan,atermoyer|menunda-nunda,acharné|sangat gigih']]});
+const HSK3='1: salam dan perkenalan|2: kebutuhan harian|3: cerita pengalaman|4: diskusi topik umum|5: artikel dan pendapat|6: teks panjang dan formal|7: bacaan akademik|8: kerja profesional dan terjemahan|9: tingkat paling mahir';
 $('#subs').replaceChildren(
-...Object.entries(SUB).map(([n,[m,f]])=>card(n,'Materi, 30 soal',()=>{lesson(n);Z.append(points(m),latihan(n,'Latihan 30 soal, 25 menit',f))})),
-...Object.entries(LANG).map(([n,lv])=>card('Bahasa '+n,`${lv.length} tingkat • panduan belajar`,()=>{lesson('Bahasa '+n);lv.forEach(([t,m,v])=>{Z.append(el('h3',t),points(m));const vocab=el('details');vocab.append(el('summary','Kosakata inti'),points(v.split(',').map(x=>x.replace('|',' — ')).join('|')));Z.append(vocab,latihan(`Bahasa ${n} ${t}`,'Cek pemahaman kosakata',()=>mix(two(pair(v),w=>`Arti "${w}"?`,a=>`Bahasa ${n} dari "${a}"?`))))})})));
+...Object.entries(SUB).map(([n,[m,f]])=>card(n,'Materi, 3 tingkat',()=>{lesson(n);Z.append(points(m),levels(n,i=>i===0?f():i===1?mix([...f().slice(0,10),...hardQ(n,10)]):hardQ(n,30)))})),
+...Object.entries(LANG).map(([n,lv])=>card('Bahasa '+n,'3 tingkat soal',()=>{lesson('Bahasa '+n);
+daftarBahasa(n,lv);if(n==='Mandarin'){Z.append(el('h2','HSK 3.0 (9 level)'));daftarBahasa('Mandarin HSK 3.0',daftarHSK30())}})));
 function tkaMenu(n){lesson(n);const sma=n==='TKA SMA';
 if(!sma)Z.append(el('p','TKA SMP resmi hanya Bahasa Indonesia dan Matematika. Cabang lain di sini latihan tambahan.'));
 const mtk=()=>uniq(25,()=>pick([...BANK[n][1],...soalPM,...(sma?MAT2:[])])());
@@ -537,6 +594,151 @@ if(reg){if(U[k])return say('Username sudah dipakai.');U[k]=h;mem=U;try{localStor
 else if(U[k]===h){$('#pass').value='';gate(true)}else say(U[k]?'Password salah.':'Akun belum ada, registrasi dulu.')};
 $('#out').onclick=()=>gate(false);
 try{if(sessionStorage.getItem('bs-now'))gate(true)}catch(e){}
+
+/* suara tombol dan scroll */
+const lastPos=new WeakMap();let lastScroll=0;
+document.addEventListener('scroll',e=>{const t=e.target===document?document.documentElement:e.target,p=t.scrollTop+t.scrollLeft,now=Date.now();
+if(now-lastScroll>110&&Math.abs(p-(lastPos.get(t)||0))>60){lastScroll=now;lastPos.set(t,p);tone(1150,0.035,'sine',0,0.025)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('opt'))sfxTab()},true);
+
+/* tambahan panduan */
+const GUIDE_MORE={
+'Bingung minatmu apa?':'Kasih nilai 1–5 tiap kegiatan: seberapa seru dan seberapa pengen kamu ulang|Minat bisa berubah, jadi cek lagi beberapa bulan sekali',
+'Cara asah skill':'Minta masukan dari orang yang lebih jago|Bikin target kecil mingguan, misalnya satu karya kelar',
+'Males dan gampang kedistraksi':'Rapiin meja belajar biar gak banyak alasan|Kasih hadiah kecil buat diri sendiri setelah selesai',
+'Overthinking soal masa depan':'Tulis yang bikin cemas, lalu pisahin mana yang bisa kamu atur|Kalau cemasnya sampai ganggu tidur atau makan, ngobrol sama guru BK atau psikolog itu oke banget',
+'Cara dapet kerja pertama':'Cari pengalaman lewat magang, volunteer, atau freelance kecil|Catat lamaran yang udah dikirim; ditolak itu biasa',
+'Biar lancar interview':'Siapin cerita soal kelebihan dan kekuranganmu pakai contoh nyata|Di akhir, tanya balik soal tugas posisinya',
+'Baru masuk kerja':'Kenalan sama tim dan perhatiin cara mereka kerja|Salah itu wajar, yang penting ngaku dan diperbaiki',
+'Mau kerja di tambang':'Keselamatan nomor satu: APD dan aturan site wajib dipatuhi|Biasanya mulai dari operator atau teknisi, lalu naik bertahap',
+'Mau kerja offshore':'Kerjanya rotasi: beberapa minggu di laut, lalu libur|Hati-hati sama calo yang janjiin kerja asal bayar',
+'Cara masuk ITB, UGM, UI':'Kumpulin info prodi dan daya tampung dari kelas 11|Siapin jalur cadangan, jangan cuma ngandelin satu',
+'Bingung pilih jurusan':'Cek kerjaan lulusannya, cocok gak sama yang kamu mau|Diskusi sama orang tua, tapi kamu juga harus yakin',
+'Biaya kuliah dan beasiswa':'Hitung juga biaya kos, makan, dan transport|Baca syarat beasiswa jauh-jauh hari biar berkasnya siap'};
+M.forEach(m=>{if(GUIDE_MORE[m[1]])m[2]+='|'+GUIDE_MORE[m[1]]});materi();
+
+/* materi dan kosakata tambahan */
+const ES_MATERI=[
+'Lafal: j dibaca h, ll mirip y, ñ seperti ny|Salam: hola, buenos días, buenas noches, adiós|Ser untuk identitas (soy estudiante), estar untuk keadaan dan tempat (estoy en casa)|Artikel el dan la; jamaknya los dan las|Presente untuk -ar, -er, -ir: hablo, como, vivo',
+'Pretérito indefinido untuk kejadian selesai: hablé, comí|Kata kerja refleksif: me levanto, me ducho|Gustar: me gusta el café, me gustan los libros|Rencana: ir a + infinitif (voy a estudiar)|Perbandingan: más ... que, menos ... que',
+'Imperfecto untuk kebiasaan lampau: jugaba, vivía|Dalam cerita: indefinido untuk peristiwa, imperfecto untuk latar|Subjuntivo presente setelah quiero que, espero que|Por untuk sebab atau cara, para untuk tujuan|Kata ganti objek: lo, la, le',
+'Subjuntivo imperfecto: si tuviera tiempo, viajaría|Condicional: haría, podría|Pasif dengan se: se venden casas|Konektor: sin embargo, por tanto, aunque|Kalimat tidak langsung: dijo que estaba cansado',
+'Si hubiera sabido, habría ido|Perifrasis: llevo dos años estudiando, acabo de llegar|Nominalisasi untuk teks formal|Idiom: estar en las nubes (melamun)|Bedakan register formal dan santai',
+'Nuansa indikatif dan subjuntivo setelah aunque|Variasi: vosotros di Spanyol, ustedes dan voseo di Amerika Latin|Retorika: ironi, konsesi, penekanan|Baca sastra dan editorial asli|Tulis esai argumentatif dengan pilihan kata yang tepat'];
+const FR_MATERI=[
+'Lafal: huruf akhir sering tidak dibaca; kenali é, è, ê|Salam: bonjour, bonsoir, au revoir|Être dan avoir: je suis, j’ai|Artikel le, la, les dan un, une, des|Présent kata kerja -er: je parle, tu parles',
+'Passé composé: avoir atau être + participe passé (j’ai mangé, je suis allé)|Futur proche: je vais étudier|Negasi: ne ... pas|Kata kerja refleksif: je me lève|Partitif: du, de la, des',
+'Imparfait untuk kebiasaan dan latar: je jouais|Futur simple: je partirai|Subjonctif setelah il faut que|Pronomina y dan en|Relatif: qui, que, où, dont',
+'Conditionnel: si j’avais le temps, je voyagerais|Plus-que-parfait: j’avais fini|Pasif: la lettre est envoyée|Konektor: cependant, pourtant, donc|Tidak langsung: il a dit qu’il était fatigué',
+'Si j’avais su, je serais venu|Subjonctif passé: que j’aie fini|Nominalisasi dalam teks formal|Idiom: avoir le cafard (lagi murung)|Sintesis beberapa sumber secara runtut',
+'Passé simple di karya sastra: il fut|Register: familier, courant, soutenu|Retorika: litote, ironi, konsesi|Baca esai dan novel asli|Tulis argumen dengan gaya yang konsisten'];
+const ZH_MATERI=[
+'Pinyin, 4 nada dan nada netral: mā, má, mǎ, mà|Pola A 是 B: 我是学生 (saya pelajar)|Pertanyaan dengan 吗: 你好吗？|Angka 一 sampai 十 dan menyebut umur|Kata ganti: 我, 你, 他',
+'了 menandai perubahan atau kejadian selesai|Kata bantu bilangan: 个, 本, 杯|Waktu: 今天, 明天, 点|Belanja: 多少钱？|正在 untuk kegiatan yang sedang berlangsung',
+'Struktur 把: 我把书看完了|Perbandingan dengan 比: 他比我高|Komplemen hasil: 看懂, 听到|因为...所以 untuk sebab-akibat|Menceritakan rutinitas dan perjalanan',
+'虽然...但是 (meskipun... tetapi)|Pasif dengan 被|不但...而且 (tidak hanya... juga)|Membaca teks pendek tanpa pinyin|Berpendapat soal sekolah, kerja, dan hobi',
+'Idiom (成语) seperti 马马虎虎|Bedakan sinonim: 突然 dan 忽然|Bahasa tulis lebih formal daripada lisan|Baca berita ringan dan cari gagasan utama|Menulis karangan pendek',
+'Teks panjang: sastra, opini, ilmiah populer|Struktur formal: 之所以...是因为|Idiom empat karakter dalam konteks|Meringkas bacaan dengan kata sendiri|Menyampaikan argumen secara runtut'];
+const ES_KATA=['libro|buku,amigo|teman,beber|minum,grande|besar','comprar|membeli,tarde|sore,cansado|lelah,ciudad|kota','decidir|memutuskan,costumbre|kebiasaan,salud|kesehatan,quizás|mungkin','además|selain itu,fomentar|mendorong,riesgo|risiko,advertir|memperingatkan','abarcar|mencakup,menoscabar|melemahkan,coyuntura|situasi terkini,ahondar|mendalami','dirimir|menyelesaikan sengketa,vehemente|berapi-api,sosegado|tenang,elocuente|fasih meyakinkan'];
+const FR_KATA=['livre|buku,ami|teman,boire|minum,grand|besar','acheter|membeli,soir|sore,fatigué|lelah,ville|kota','décider|memutuskan,habitude|kebiasaan,santé|kesehatan,peut-être|mungkin','de plus|selain itu,favoriser|mendorong,risque|risiko,avertir|memperingatkan','englober|mencakup,amoindrir|melemahkan,conjoncture|situasi terkini,approfondir|mendalami','trancher|memutus sengketa,véhément|berapi-api,serein|tenang,éloquent|fasih meyakinkan'];
+const ZH_KATA=['shū (书)|buku,péngyou (朋友)|teman,hē (喝)|minum,dà (大)|besar','mǎi (买)|membeli,wǎnshang (晚上)|malam,lèi (累)|lelah,kāfēi (咖啡)|kopi','chéngshì (城市)|kota,jiànkāng (健康)|sehat,xūyào (需要)|membutuhkan,tígāo (提高)|meningkatkan','fāzhǎn (发展)|perkembangan,zhīchí (支持)|mendukung,tíxǐng (提醒)|mengingatkan,dànshì (但是)|tetapi','hángài (涵盖)|mencakup,xuēruò (削弱)|melemahkan,xíngshì (形势)|situasi,shēnrù (深入)|mendalam','zhēngyì (争议)|perselisihan,jīliè (激烈)|sengit,cóngróng (从容)|santai dan tenang,xióngbiàn (雄辩)|fasih berdebat'];
+[['Spanyol',ES_MATERI,ES_KATA],['Prancis',FR_MATERI,FR_KATA],['Mandarin',ZH_MATERI,ZH_KATA]].forEach(([n,m,k])=>LANG[n].forEach((x,i)=>{x[1]=m[i];x[2]+=','+k[i]}));
+const ZH30=['Salam dan perkenalan|Pinyin, nada, dan karakter dasar|Kalimat sederhana dengan 是 dan 有','Kebutuhan harian: makan, belanja, waktu|Kata bantu bilangan|Menulis karakter yang paling sering','Cerita pengalaman dengan 过 dan 了|Arah dan transportasi|Membaca pesan pendek','Diskusi sekolah, kerja, kesehatan|Pasangan kata sambung|Menulis paragraf','Artikel dan pendapat|Memakai 把 dan 被 dengan luwes|Idiom umum','Teks panjang dan formal|Ringkasan dan argumen|Membedakan sinonim','Bacaan akademik|Dasar terjemahan Mandarin dan Indonesia|Menulis laporan','Diskusi profesional|Latihan terjemahan lisan|Gaya bahasa resmi','Sastra dan naskah khusus|Terjemahan tingkat lanjut|Gaya mendekati penutur asli'];
+function daftarHSK30(){return ZH30.map((m,i)=>[`HSK 3.0 level ${i+1}`,m,LANG.Mandarin[i<6?i:i-3][2]])}
+
+/* pengenalan, tata bahasa, dan latihan per tingkat */
+const INTRO={
+Inggris:'Bahasa internasional untuk sekolah, kerja, internet, dan ujian seperti TOEFL atau IELTS|Pakai 26 huruf Latin; tulisan dan lafalnya sering beda|Tingkatan CEFR: A1–A2 dasar, B1–B2 mandiri, C1–C2 mahir|Kata kerja berubah sesuai waktu (tenses), ini kunci yang wajib kamu pegang|Tips: biasakan dengar dan ngomong, jangan cuma hafal rumus',
+Jepang:'Dipakai terutama di Jepang; populer lewat anime, teknologi, dan peluang kerja|Ada tiga aksara: hiragana, katakana, dan kanji|Urutan kalimatnya subjek, objek, lalu kata kerja|Punya tingkat kesopanan: biasa, sopan, dan hormat (keigo)|Ujian resmi JLPT: N5 paling dasar, N1 paling sulit',
+Jerman:'Dipakai di Jerman, Austria, dan sebagian Swiss; berguna buat kuliah, Ausbildung, dan kerja|Huruf Latin plus ä, ö, ü, ß|Kata benda punya gender (der, die, das) dan diawali huruf besar|Kata kerja berubah sesuai subjek, posisinya punya aturan ketat|Tingkatan A1–C2; ujian yang umum: Goethe-Zertifikat',
+Spanyol:'Penutur aslinya sangat banyak, di Spanyol dan sebagian besar Amerika Latin|Lafalnya konsisten, dibaca hampir seperti tulisannya|Kata benda punya gender (el, la)|Kata kerja berubah sesuai subjek dan waktu|Tingkatan A1–C2; ujian resmi: DELE',
+Prancis:'Dipakai di Prancis, Belgia, Swiss, Kanada, dan banyak negara Afrika|Penting juga di organisasi internasional|Banyak huruf akhir gak dibaca, jadi latih pendengaran|Kata benda punya gender (le, la)|Tingkatan A1–C2; ujian resmi: DELF dan DALF',
+Mandarin:'Penutur aslinya sangat banyak; berguna untuk bisnis dan kuliah ke Tiongkok|Tulisannya Hanzi; pinyin bantu kamu membaca bunyinya|Bahasa bernada: beda nada bisa beda arti|Kata kerja gak berubah bentuk; waktu ditandai kata keterangan dan partikel|Ujian resmi: HSK'};
+const aux=(a,w)=>a.split(',').map(x=>x+' '+w).join(',');
+const TATA={
+Inggris:['I,you,she,we,they,he','work:work,play:play,cook:cook,clean:clean,walk:walk',[
+['Present simple','Untuk kebiasaan dan fakta. She dan he tambah -s. Contoh: She works every day.','^,^,^s,^,^,^s'],
+['Past simple','Kejadian selesai di masa lampau (yesterday, last week). Pakai verb + -ed.','^ed,^ed,^ed,^ed,^ed,^ed'],
+['Present perfect','Pengalaman atau hal lampau yang masih berpengaruh: have/has + V3.',aux('have,have,has,have,have,has','^ed')],
+['Past perfect','Kejadian sebelum kejadian lampau lain: had + V3.',aux('had,had,had,had,had,had','^ed')],
+['Third conditional','Andai-andai masa lalu yang gak kejadian: If I had..., I would have + V3.',aux('would have,would have,would have,would have,would have,would have','^ed')],
+['Future perfect continuous','Lamanya kegiatan sampai titik di masa depan: will have been + -ing.',aux('will have been,will have been,will have been,will have been,will have been,will have been','^ing')]]],
+Spanyol:['yo,tú,él,nosotros,vosotros,ellos','hablar:habl,cantar:cant,trabajar:trabaj,estudiar:estudi,bailar:bail',[
+['Presente','Kebiasaan dan fakta sekarang.','~o,~as,~a,~amos,~áis,~an'],
+['Pretérito indefinido','Kejadian selesai di waktu tertentu (ayer, el año pasado).','~é,~aste,~ó,~amos,~asteis,~aron'],
+['Imperfecto','Kebiasaan dulu atau latar cerita (antes, siempre).','~aba,~abas,~aba,~ábamos,~abais,~aban'],
+['Condicional','Andai-andai dan permintaan sopan.','^ía,^ías,^ía,^íamos,^íais,^ían'],
+['Subjuntivo presente','Setelah keinginan, keraguan, atau emosi (quiero que...).','~e,~es,~e,~emos,~éis,~en'],
+['Subjuntivo imperfecto','Pengandaian yang gak nyata (si yo tuviera...).','~ara,~aras,~ara,~áramos,~arais,~aran']]],
+Prancis:['je,tu,il,nous,vous,ils','parler:parl,chanter:chant,travailler:travaill,danser:dans,regarder:regard',[
+['Présent','Kebiasaan dan hal yang terjadi sekarang.','~e,~es,~e,~ons,~ez,~ent'],
+['Passé composé','Kejadian selesai: avoir + participe passé.','ai ~é,as ~é,a ~é,avons ~é,avez ~é,ont ~é'],
+['Imparfait','Kebiasaan dulu dan gambaran suasana.','~ais,~ais,~ait,~ions,~iez,~aient'],
+['Futur simple','Rencana atau perkiraan masa depan.','^ai,^as,^a,^ons,^ez,^ont'],
+['Conditionnel','Andai-andai dan permintaan sopan.','^ais,^ais,^ait,^ions,^iez,^aient'],
+['Subjonctif présent','Setelah il faut que atau je veux que.','~e,~es,~e,~ions,~iez,~ent']]],
+Jerman:['ich,du,er,wir,ihr,sie','lernen:lern,spielen:spiel,machen:mach,kaufen:kauf,wohnen:wohn',[
+['Präsens','Hal sekarang dan rencana dekat.','~e,~st,~t,~en,~t,~en'],
+['Perfekt','Cerita lampau sehari-hari: haben + Partizip II.',aux('habe,hast,hat,haben,habt,haben','ge~t')],
+['Präteritum','Lampau dalam tulisan dan cerita.','~te,~test,~te,~ten,~tet,~ten'],
+['Futur I','Rencana atau dugaan: werden + infinitif.',aux('werde,wirst,wird,werden,werdet,werden','^')],
+['Konjunktiv II','Andai-andai: würde + infinitif.',aux('würde,würdest,würde,würden,würdet,würden','^')],
+['Konjunktiv II lampau','Penyesalan atau andai masa lalu: hätte + Partizip II.',aux('hätte,hättest,hätte,hätten,hättet,hätten','ge~t')]]]};
+const JP=['masu:sopan positif,masen:sopan negatif,mashita:sopan lampau,masendeshita:sopan negatif lampau,mashō:ajakan sopan,tai:ingin',
+'te:bentuk sambung,ta:biasa lampau,nai:biasa negatif,nakatta:biasa negatif lampau,yō:niat atau ajakan,reba:pengandaian',
+'rareru:pasif,saseru:kausatif,tara:kalau sudah,nagara:sambil,sugiru:terlalu,yasui:gampang untuk',
+'saserareru:dipaksa (kausatif pasif),zuni:tanpa,zaru o enai:terpaksa,kaneru:sulit bisa,ppanashi:dibiarkan terus,kake:setengah jalan',
+'zuniwa irarenai:gak tahan untuk tidak,tsutsu aru:sedang berangsur,kanenai:bisa-bisa (risiko),gatai:sukar untuk,sokoneru:gagal sempat,tsukusu:sampai habis'].map(x=>x.split(',').map(y=>y.split(':')));
+const ZS=pair('我|saya,你|kamu,他|dia,我们|kami'),ZV=pair('喝|茶|minum teh|teh diminum,吃|饭|makan nasi|nasi dimakan,看|书|membaca buku|buku dibaca,买|菜|membeli sayur|sayur dibeli,写|信|menulis surat|surat ditulis,做|作业|mengerjakan PR|PR dikerjakan');
+const ZP=[
+['Pola dasar: subjek + kata kerja + objek.',(s,v)=>[s[0]+v[0]+v[1],`${s[1]} ${v[2]}`]],
+['昨天 = kemarin; 了 menandai kejadian selesai.',(s,v)=>[s[0]+'昨天'+v[0]+'了'+v[1],`${s[1]} kemarin ${v[2]}`]],
+['把 memindahkan objek ke depan kata kerja; 完了 = sudah selesai.',(s,v)=>[s[0]+'把'+v[1]+v[0]+'完了',`${s[1]} sudah selesai ${v[2]}`]],
+['虽然...还是 = walaupun... tetap.',(s,v)=>['虽然很忙，'+s[0]+'还是要'+v[0]+v[1],`walaupun sibuk, ${s[1]} tetap harus ${v[2]}`]],
+['被 membentuk kalimat pasif.',(s,v)=>[v[1]+'被'+s[0]+v[0]+'完了',`${v[3]} ${s[1]} sampai selesai`]],
+['不但...而且 = bukan cuma... tapi juga.',(s,v)=>[s[0]+'不但会'+v[0]+v[1]+'，而且'+v[0]+'得很好',`${s[1]} bukan cuma bisa ${v[2]}, tapi juga jago`]]];
+const isi=(p,st,inf)=>p.replace('~',st).replace('^',inf);
+function grammar30(key,i){
+if(TATA[key]){const[subs,verbs,T]=TATA[key],out=[];
+verbs.split(',').forEach(x=>{const[inf,st]=x.split(':'),all=[...new Set(T.flatMap(t=>t[2].split(',').map(p=>isi(p,st,inf))))];
+subs.split(',').forEach((sub,n)=>{const a=isi(T[i][2].split(',')[n],st,inf);out.push([`${T[i][0]} dari "${inf}", subjek "${sub}"?`,a,...mix(all.filter(y=>y!==a)).slice(0,3)])})});return out}
+if(key==='Jepang')return['taberu:tabe:makan','miru:mi:melihat','neru:ne:tidur','oshieru:oshie:mengajar','akeru:ake:membuka'].flatMap(x=>{const[inf,st,m]=x.split(':'),all=JP.flat().map(f=>st+f[0]);
+return JP[i].map(([suf,arti])=>[`Bentuk "${arti}" dari ${inf} (${m})?`,st+suf,...mix(all.filter(y=>y!==st+suf)).slice(0,3)])});
+const k=Math.min(i,5),f=ZP[k][1];
+return ZS.flatMap(s=>ZV.flatMap(v=>{const a=f(s,v),salah=[f(pick(ZS.filter(x=>x!==s)),v),f(s,pick(ZV.filter(x=>x!==v))),ZP[(k+1)%6][1](s,v)];
+return[[`Arti: ${a[0]}`,a[1],...salah.map(x=>x[1])],[`Mandarin untuk "${a[1]}"?`,a[0],...salah.map(x=>x[0])]]}))}
+function tataBahasa(key,i){const box=el('div','','box');let judul,ket,contoh;
+if(TATA[key]){const[subs,verbs,T]=TATA[key],[inf,st]=verbs.split(',')[0].split(':');judul=T[i][0];ket=T[i][1];contoh=subs.split(',').map((x,n)=>`${x}: ${isi(T[i][2].split(',')[n],st,inf)}`)}
+else if(key==='Jepang'){judul='Perubahan kata kerja';ket='Contoh pakai taberu (makan). Untuk kata kerja kelompok ichidan, buang -ru lalu tambah akhiran.';contoh=JP[i].map(([x,a])=>`tabe${x}: ${a}`)}
+else{const k=Math.min(i,5);judul='Pola kalimat';ket=ZP[k][0];contoh=[[0,0],[2,2],[1,4]].map(([a,b])=>ZP[k][1](ZS[a],ZV[b]).join(' = '))}
+box.append(el('b','Tata bahasa: '+judul),el('p',ket),points(contoh.join('|')));return box}
+function tingkatSoal(nama,v,key,i){const V=pair(v),box=el('div');
+const sedang=()=>[...V.map((x,n)=>[`Kata untuk "${x[1]}"?`,x[0],...others(V,n,0)]),...V.map((x,n)=>{const[w,b,c,d]=mix(V.filter(y=>y!==x));return[`Pasangan mana yang SALAH? (${n+1})`,`${x[0]} = ${w[1]}`,`${b[0]} = ${b[1]}`,`${c[0]} = ${c[1]}`,`${d[0]} = ${d[1]}`]})];
+[['Mudah',10,10,()=>V.map((x,n)=>[`Arti "${x[0]}"?`,x[1],...others(V,n,1)])],['Sedang',20,15,sedang],['Sulit',30,25,()=>grammar30(key,i)]].forEach(([t,n,m,f])=>box.append(el('button',`${t}: ${n} soal, ${m} menit`,'btn',()=>start(`${nama} ${t}`,[[`${nama} ${t}`,m,()=>mix(f()).slice(0,n)]]))));
+return box}
+function daftarBahasa(n,list){const key=n.startsWith('Mandarin')?'Mandarin':n;
+if(INTRO[n])Z.append(el('h3','Kenalan dulu'),points(INTRO[n]));
+list.forEach(([t,m,v],i)=>{const d=el('details');d.append(el('summary','Kosakata'),points(v.replace(/\|/g,': ').replace(/,/g,'|')));
+Z.append(el('h3',t),points(m),tataBahasa(key,i),d,tingkatSoal(`${n} ${t}`,v,key,i))})}
+
+/* tombol Bug bisa digeser, panel ikut posisinya */
+{const fab=$('#fab'),cs=$('#cs');let drag=null,moved=false;
+const limit=(v,max)=>Math.max(8,Math.min(max,v));
+const follow=()=>{if(cs.hidden)return;
+const box=fab.getBoundingClientRect(),vh=window.visualViewport?visualViewport.height:innerHeight,kanan=innerWidth-box.right-16,kiri=box.left-16,samping=Math.max(kanan,kiri)>=220;
+const w=Math.min(300,samping?Math.max(kanan,kiri):innerWidth-16);
+Object.assign(cs.style,{width:w+'px',maxHeight:(vh-16)+'px',overflow:'auto',right:'auto',bottom:'auto'});
+const h=cs.offsetHeight;
+cs.style.left=(samping?(kanan>=w?box.right+8:box.left-8-w):limit(box.left+28-w/2,innerWidth-w-8))+'px';
+cs.style.top=limit(samping?box.top:(box.bottom+8+h<=vh?box.bottom+8:box.top-8-h),vh-h-8)+'px'};
+const place=(x,y)=>{fab.style.left=limit(x,innerWidth-64)+'px';fab.style.top=limit(y,innerHeight-64)+'px';fab.style.right=fab.style.bottom='auto';follow()};
+try{const pos=JSON.parse(localStorage.getItem('bs-bug'));if(pos)place(pos[0],pos[1])}catch(e){}
+fab.onpointerdown=e=>{const box=fab.getBoundingClientRect();drag={dx:e.clientX-box.left,dy:e.clientY-box.top,x:e.clientX,y:e.clientY};moved=false;fab.setPointerCapture(e.pointerId)};
+fab.onpointermove=e=>{if(!drag||(!moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8))return;moved=true;place(e.clientX-drag.dx,e.clientY-drag.dy)};
+fab.onpointerup=fab.onpointercancel=()=>{if(drag&&moved){try{localStorage.setItem('bs-bug',JSON.stringify([parseFloat(fab.style.left),parseFloat(fab.style.top)]))}catch(e){}}drag=null};
+fab.onclick=()=>{if(moved){moved=false;return}cs.hidden=!cs.hidden;follow()};
+addEventListener('resize',()=>{if(fab.style.left)place(parseFloat(fab.style.left),parseFloat(fab.style.top));follow()});
+window.visualViewport&&visualViewport.addEventListener('resize',follow)}
 </script>
 </body>
 </html>
