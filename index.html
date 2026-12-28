@@ -113,13 +113,17 @@ root.dataset.theme=th||'dark';
 const clockNow=()=>{const d=new Date();$('#realtime').textContent=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);};clockNow();setInterval(clockNow,1000);
 $('#theme').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('bs-theme',t)}catch(e){}};
 let audioCtx;
-const getCtx=()=>{
+const getCtx=async()=>{
  if(!audioCtx){const C=window.AudioContext||window.webkitAudioContext;if(C)audioCtx=new C();}
- if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+ if(!audioCtx)return null;
+ if(audioCtx.state==='suspended'){try{await audioCtx.resume();}catch(e){}}
  return audioCtx;
 };
-const tone=(freq,dur,type='sine',delay=0,gainVal=0.12)=>{
- const ctx=getCtx();if(!ctx)return;
+['pointerdown','touchstart','click'].forEach(ev=>{
+ window.addEventListener(ev,()=>{getCtx();},{passive:true});
+});
+const tone=async(freq,dur,type='sine',delay=0,gainVal=0.12)=>{
+ const ctx=await getCtx();if(!ctx)return;
  const now=ctx.currentTime+delay;
  const osc=ctx.createOscillator(),g=ctx.createGain();
  osc.type=type;osc.frequency.setValueAtTime(freq,now);
